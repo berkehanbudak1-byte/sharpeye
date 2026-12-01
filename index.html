@@ -11,8 +11,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌍%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <style>
 :root{
   --paper:#FAFAF8; --card:#FFFFFF; --ink:#16130F; --muted:#6B6762; --line:#DEDBD4; --r:2px;
@@ -58,10 +56,6 @@ sup a,.ref{color:var(--sea);font-weight:600;text-decoration:none;cursor:pointer;
 .tick{color:var(--good);font-size:.85rem;white-space:nowrap}
 .stat{font-size:.9rem;color:var(--muted);margin:-.8rem 0 1.5rem}
 .bars em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hist{display:flex;gap:4px;align-items:flex-end;margin:.4rem 0 1rem}
-.hist div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.hist span{display:block;width:100%;background:var(--sea);border-radius:2px 2px 0 0;min-height:2px}
-.hist em{font-size:.7rem;font-style:normal;color:var(--muted);margin-top:2px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
 .num{background:var(--card);border-radius:3px;padding:.7rem .8rem}
 .num b{display:block;font:700 1.7rem/1.1 var(--head);color:var(--sea);overflow-wrap:anywhere}
@@ -72,10 +66,6 @@ sup a,.ref{color:var(--sea);font-weight:600;text-decoration:none;cursor:pointer;
 .hit{background:color-mix(in srgb,var(--sea) 18%,var(--card));color:var(--ink)}
 
 .gauge{display:flex;gap:4px;margin:.5rem 0}.gauge i{flex:1;height:8px;background:var(--line);border-radius:2px}.gauge i.on{background:var(--c)}
-.tl{list-style:none;margin:0;padding:0 0 0 1rem;border-left:2px solid var(--line)}
-.tl li{position:relative;margin:0 0 1rem;padding-left:.8rem}
-.tl li::before{content:"";position:absolute;left:-1.42rem;top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--sea)}
-.tl b{display:block;color:var(--sea)}
 .bars div{display:grid;grid-template-columns:11rem 1fr 2rem;gap:.5rem;align-items:center;font-size:.9rem;margin:.25rem 0}
 .bars em{font-style:normal}.bars span{display:block;height:10px;background:var(--sea);border-radius:2px}
 .map{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:3px;margin-bottom:.8rem}
@@ -93,10 +83,6 @@ section{margin:1.4rem 0}.note{margin-top:1rem}
 #sources{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding-right:.5rem}
 .wait{color:var(--muted);border:1px dashed var(--line);padding:1rem;border-radius:3px}
 @media (max-width:1000px){#result{grid-template-columns:1fr}#sources{position:static;max-height:none}}
-.cty{fill:var(--line);stroke:var(--paper);stroke-width:.4}.cty.on{fill:var(--sea)}
-.map .cnt{fill:var(--ink);font:700 13px var(--body);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
-.tlmap text{fill:var(--muted)}.tlmap .lane{stroke-dasharray:2 3}
-.dot{fill:var(--sea);fill-opacity:.7;cursor:pointer}.dot:hover{fill-opacity:1}
 select{font:inherit;padding:.8rem .6rem;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:3px}
 
 body{background:radial-gradient(900px 420px at 90% -5%,color-mix(in srgb,var(--sea) 14%,transparent),transparent),var(--paper)}
@@ -104,7 +90,7 @@ body{background:radial-gradient(900px 420px at 90% -5%,color-mix(in srgb,var(--s
 section{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:1rem 1.2rem}
 section.conf{border-left-color:var(--sea)}section.conflict{border-left-color:var(--amber)}
 .side,.num,.gal a{background:var(--paper)}
-.map{background:var(--ocean)}.cty{fill:var(--land);stroke:var(--ocean)}.cty.on{fill:var(--sea)}
+.map{background:var(--ocean)}
 .evs{margin-left:.4rem;padding-left:1.2rem;border-left:2px solid var(--line)}
 .evday{margin:1.1rem 0 .5rem;font:700 .95rem var(--head);color:var(--sea);position:relative}
 .evday::before{content:"";position:absolute;left:calc(-1.2rem - 7px);top:.3rem;width:12px;height:12px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 4px var(--card)}
@@ -187,23 +173,6 @@ function list(arr){const u=el("ul");arr.forEach(t=>{const li=el("li");li.append(
 let ITEMS=[];
 const GEO={tr:[35,39,"TR"],en:[-98,39,"ABD"],"en-gb":[-2,54,"BK"],"en-in":[78,22,"HİN"],de:[10,51,"DE"],fr:[2,46,"FR"],ru:[40,56,"RU"],ar:[54,24,"BAE"],"ar-eg":[30,27,"MSR"],es:[-4,40,"ES"],"es-mx":[-102,23,"MEX"]};
 const svg=(tag,at,text)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in at)e.setAttribute(k,at[k]);if(text!=null)e.textContent=text;return e};
-const ISO={tr:"792",en:"840","en-gb":"826","en-in":"356",de:"276",fr:"250",ru:"643",ar:"784","ar-eg":"818",es:"724","es-mx":"484"};
-let WORLD=null;
-async function upgradeMap(box,cnt){
-  try{
-    if(!window.d3||!window.topojson)return;
-    WORLD=WORLD||fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(r=>{if(!r.ok)throw new Error("harita");return r.json()});
-    const w=await WORLD,W=960,H=480,feats=topojson.feature(w,w.objects.countries).features;
-    const proj=d3.geoNaturalEarth1().fitSize([W,H],{type:"FeatureCollection",features:feats}),path=d3.geoPath(proj);
-    const m=svg("svg",{viewBox:`0 0 ${W} ${H}`,class:"map",role:"img","aria-label":"Ülkelere göre haber sayısı"}),pe={};
-    feats.forEach(f=>{const p=svg("path",{d:path(f)||"",class:"cty"});pe[String(f.id)]=p;m.append(p)});
-    const mx=Math.max(...Object.values(cnt));
-    Object.keys(cnt).forEach(l=>{const p=pe[ISO[l]];if(!p)return;
-      p.setAttribute("class","cty on");p.style.fillOpacity=.3+.7*cnt[l]/mx;p.append(svg("title",{},NAMES[l]+": "+cnt[l]+" haber"));
-      const xy=GEO[l]&&proj(GEO[l]);if(xy)m.append(svg("text",{x:xy[0],y:xy[1]+4,"text-anchor":"middle",class:"cnt"},String(cnt[l])))});
-    box.replaceChildren(m);
-  }catch(e){WORLD=null;console.warn("Harita yüklenemedi, nokta haritası gösteriliyor",e)}
-}
 function barList(rows){const mx=Math.max(...rows.map(r=>r[1])),d=el("div","bars");
   rows.forEach(([k,v])=>{const r=el("div"),b=el("span");b.style.width=(100*v/mx)+"%";r.append(el("em",null,k),b,el("b",null,String(v)));d.append(r)});return d}
 const REFS=/\[(\d+(?:\s*,\s*\d+)*)\]/g;
@@ -230,7 +199,7 @@ function renderViz(items){
   Object.entries(GEO).forEach(([l,[lo,la,t]])=>{if(!cnt[l])return;
     const x=(lo+180)/360*W,y=(75-la)/120*H,c=svg("circle",{cx:x,cy:y,r:4+10*cnt[l]/mx});
     c.append(svg("title",{},NAMES[l]+": "+cnt[l]+" haber"));m.append(c,svg("text",{x:x+8,y:y-8},t))});
-  const box=el("div","mapbox");box.append(m);s.append(box);upgradeMap(box,cnt);
+  const box=el("div","mapbox");box.append(m);s.append(box);
   const bars=el("div","bars");
   Object.keys(NAMES).filter(l=>cnt[l]).sort((a,b)=>cnt[b]-cnt[a]).forEach(l=>{
     const r=el("div"),bar=el("span");bar.style.width=(100*cnt[l]/mx)+"%";
