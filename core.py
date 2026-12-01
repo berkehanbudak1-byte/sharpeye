@@ -507,10 +507,6 @@ def _secondary_provider(primary):
     return fb_prov
 
 
-def _resolve_fallback_provider(prov):
-    return _secondary_provider(prov) or ""
-
-
 def _provider_call(prov, kind):
     main, fast = MODELS[prov]
     model = fast if kind == "fast" else main

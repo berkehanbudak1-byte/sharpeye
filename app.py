@@ -127,14 +127,6 @@ class AuthFailureRateLimiter:
                 return False, retry_after
             return True, 0
 
-    def is_blocked(self, ip: str) -> bool:
-        allowed, _ = self.check_allowed(ip)
-        return not allowed
-
-    def retry_after(self, ip: str) -> int:
-        allowed, retry = self.check_allowed(ip)
-        return 0 if allowed else retry
-
     def record_failure(self, ip: str) -> int:
         """Record a failed auth attempt for `ip` and return active window failure count."""
         key = self._normalize_ip(ip)
@@ -391,7 +383,7 @@ async def alerts_news(body: AlertsRequest, request: Request):
     return {"query": body.query, **core.evaluate_watchlist_alerts(items, rules)}
 
 
-@app.post("/api/analyze")  # yavaş: Claude analizi (haberler önbellekten gelir)
+@app.post("/api/analyze")
 async def analyze(body: Query, request: Request):
     guard(request)
     return {"query": body.query, "analysis": await run(core.get_analysis(body.query, win(body)))}
